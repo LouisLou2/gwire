@@ -1,0 +1,80 @@
+@theme {
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1.077rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.154rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.308rem;
+  --text-lg--line-height: 1.35;
+}
+
+/* Pure neutral Zinc design tokens — crisp Light contrast & zero blue/slate tint in Dark */
+:root {
+  --bg-canvas: #f8f8fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --bg-hover: #e4e4e7;
+  --border: #d4d4d8;
+  --border-strong: #a1a1aa;
+  --text-primary: #09090b;
+  --text-secondary: #27272a;
+  --text-muted: #52525b;
+  --accent: #09090b;
+  --accent-fg: #fafafa;
+  --ring: #71717a;
+  --ui-scale: 13px;
+}
+
+.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: #111113;
+  --bg-elevated: #18181b;
+  --bg-hover: #27272a;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --accent: #fafafa;
+  --accent-fg: #09090b;
+  --ring: #52525b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--ui-scale);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+@utility font-mono-tabular {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

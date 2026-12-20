@@ -1,0 +1,67 @@
+export const inspectorEn = {
+  overview: {
+    tasksCount: "Tasks",
+    drillModule: "Open Module Tasks"
+  },
+  inspector: {
+    emptyTitle: "Nothing Selected",
+    emptyHint: "Select any module, task, external stub, or edge to inspect details.",
+    onboardingTitle: "Quick Navigation",
+    onboardingCtrlK: "Press Ctrl+K to jump to any module or task",
+    onboardingDoubleClick: "Double-click a module node or tree row to open its tasks",
+    onboardingClickNode: "Click any node to highlight outgoing vs incoming dependencies",
+    onboardingRightClick: "Right-click any node or module for Why / Path & Blast actions",
+    backToQuerySummary: "Query Summary",
+    traceFromRoot: "Why",
+    blastRadius: "Blast",
+    tracePath: "Trace Shortest Path",
+    locateOnCanvas: "Locate",
+    moduleCard: "Module",
+    taskNode: "Task",
+    lifecycleAnchor: "Lifecycle Anchor",
+    externalStub: "External Module Stub",
+    moduleEdge: "Module Coupling",
+    taskEdge: "Task Edge",
+    entryRoots: "Entry Roots",
+    exportedSurface: "Exported Surface",
+    drillIntoModule: "Open Module Tasks",
+    taskType: "Task Type",
+    moduleLabel: "Module",
+    degrees: "Fan-In / Fan-Out",
+    requestedRoot: "Requested Root Task",
+    pluginAttribution: "Plugin Attribution",
+    appliedPlugins: "Applied Plugins",
+    showBuiltinPlugins: "+{{count}} Gradle built-in plugins",
+    showModulePlugins: "Show module plugins ({{count}})",
+    outgoingDependencies: "Outgoing Dependencies ({{count}})",
+    incomingDependents: "Incoming Dependents ({{count}})",
+    moduleDepsOut: "Outgoing Module Deps ({{count}})",
+    moduleDepsIn: "Incoming Module Deps ({{count}})",
+    directDep: "Direct Module Coupling",
+    transitiveDep: "Transitive Coupling",
+    transitiveExplanation:
+      "{{from}} does not declare {{to}} directly; reached transitively via {{via}}.",
+    primaryConfigs: "Primary Configs",
+    additionalConfigs: "+{{count}} more configs",
+    taskBridges: "Underlying Task Bridges ({{count}})",
+    stubDescription:
+      "Collapsed external tasks from {{module}} wired into {{focus}}. Switch to \"All 1-Hop Tasks\" to expand, or open {{module}}.",
+    openExternalModule: "Open {{module}}",
+    noItems: "None"
+  },
+  source: {
+    title: "Declaration Source",
+    loading: "Scanning build script...",
+    notFound: "Build script file could not be resolved on disk.",
+    conventionBadge: "Convention: {{plugin}}",
+    conventionTitle: "Declared via Convention or External Plugin",
+    conventionBody:
+      "No direct dependency line matched inside {{file}}. The coupling may be injected by an applied convention or build plugin.",
+    appliedConventions: "Applied Convention Plugins",
+    copyPathLine: "Copy path:line",
+    copyFile: "Copy file path",
+    copied: "Copied",
+    openInIde: "Open in {{ide}}",
+    toggleInline: "Inspect Declaration Source"
+  }
+} as const;

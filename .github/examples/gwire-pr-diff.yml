@@ -1,0 +1,107 @@
+# Example GitHub Actions workflow for deterministic gwire PR dependency diffs.
+# Copy to .github/workflows/gwire-diff.yml and adjust ROOT_TASK and GWIRE_BIN.
+name: gwire Dependency Diff
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  ROOT_TASK: ":app:assembleDemoDebug"
+  GWIRE_BIN: "gwire"
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install gwire from GitHub Releases
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/LouisLou2/gwire/main/scripts/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify gwire binary
+        run: $GWIRE_BIN version
+
+      - name: Capture current snapshot (zero compilation, --dry-run)
+        run: |
+          $GWIRE_BIN snapshot "$ROOT_TASK" -o current-snapshot.json
+
+      - name: Save baseline artifact on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gwire-baseline-main
+          path: current-snapshot.json
+          retention-days: 30
+
+      - name: Download baseline artifact on PR
+        if: github.event_name == 'pull_request'
+        id: download_base
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: gwire-baseline-main
+          path: baseline
+
+      - name: Run deterministic CI diff (fails only on new cycles or project-authored EXPLICIT_DEPENDS)
+        if: github.event_name == 'pull_request' && steps.download_base.outcome == 'success'
+        id: gwire_diff
+        continue-on-error: true
+        run: |
+          $GWIRE_BIN diff baseline/current-snapshot.json \
+            -s current-snapshot.json \
+            --ci \
+            --fail-on-regression > gwire-diff.md
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Upsert PR comment
+        if: github.event_name == 'pull_request' && steps.download_base.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- gwire-dependency-diff -->';
+            const body = `${marker}\n${fs.readFileSync('gwire-diff.md', 'utf8')}`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
+
+      - name: Enforce hard regression exit code
+        if: github.event_name == 'pull_request' && steps.download_base.outcome == 'success'
+        run: |
+          code="${{ steps.gwire_diff.outputs.exit_code }}"
+          if [ "$code" = "2" ]; then
+            echo "gwire detected a hard architecture regression (new module cycle or project-authored cross-module EXPLICIT_DEPENDS)."
+            exit 2
+          fi

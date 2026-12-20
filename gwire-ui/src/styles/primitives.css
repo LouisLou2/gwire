@@ -1,0 +1,89 @@
+@layer components {
+  .gwire-panel {
+    @apply flex h-full w-full flex-col bg-(--bg-surface);
+  }
+
+  .gwire-panel-header {
+    @apply flex h-9 shrink-0 items-center justify-between border-b border-(--border) px-4;
+  }
+
+  .gwire-panel-title {
+    @apply text-xs font-semibold uppercase tracking-wide text-(--text-muted);
+  }
+
+  .gwire-toolbar {
+    @apply flex flex-wrap items-center justify-between gap-2 border-b border-(--border) bg-(--bg-surface) px-3 py-1.5 text-xs;
+  }
+
+  .gwire-list-card {
+    @apply divide-y divide-(--border) overflow-hidden rounded-md border border-(--border) bg-(--bg-surface);
+  }
+
+  .gwire-list-card-scroll {
+    @apply max-h-44 divide-y divide-(--border) overflow-y-auto rounded-md border border-(--border) bg-(--bg-canvas);
+  }
+
+  .gwire-list-row {
+    @apply flex w-full cursor-pointer items-center justify-between gap-2 px-2.5 py-2 text-left hover:bg-(--bg-elevated);
+  }
+
+  .gwire-list-row-wrap {
+    @apply flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs hover:bg-(--bg-elevated);
+  }
+
+  .gwire-chip {
+    @apply inline-flex cursor-pointer items-center gap-1 rounded border border-(--border) bg-(--bg-elevated) px-2 py-0.5 text-xs text-(--text-secondary) hover:border-(--border-strong);
+  }
+
+  .gwire-chip-active {
+    @apply inline-flex cursor-pointer items-center gap-1 rounded border border-transparent bg-(--accent) px-2 py-0.5 text-xs font-medium text-(--accent-fg);
+  }
+
+  .gwire-input {
+    @apply h-8 w-full rounded-md border border-(--border) bg-(--bg-canvas) px-2.5 font-mono-tabular text-(--text-primary) focus:outline-none focus:ring-1 focus:ring-(--border-strong);
+  }
+
+  .gwire-search-box {
+    @apply flex h-7 items-center gap-1.5 rounded-md border border-(--border) bg-(--bg-canvas) px-2;
+  }
+
+  .gwire-mono-title {
+    @apply truncate font-mono-tabular text-(--text-primary);
+  }
+
+  .gwire-mono-muted {
+    @apply truncate font-mono-tabular text-(--text-muted);
+  }
+
+  .gwire-muted-icon {
+    @apply h-3.5 w-3.5 shrink-0 text-(--text-muted);
+  }
+
+  .gwire-muted-icon-sm {
+    @apply h-3 w-3 shrink-0 text-(--text-muted);
+  }
+
+  .gwire-menu-content {
+    @apply z-50 overflow-hidden rounded-lg border border-(--border-strong) bg-(--bg-surface) p-1 text-xs text-(--text-primary) shadow-xl outline-none;
+  }
+
+  .gwire-menu-item {
+    @apply flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-(--text-primary) outline-none data-[highlighted]:bg-(--bg-elevated);
+  }
+
+  .gwire-menu-separator {
+    @apply my-1 h-px bg-(--border);
+  }
+
+  .gwire-resize-handle {
+    @apply w-1 shrink-0 bg-(--border) transition-colors hover:bg-(--border-strong) data-[separator=active]:bg-(--border-strong);
+  }
+
+  .gwire-empty-center {
+    @apply flex h-full items-center justify-center text-xs text-(--text-muted);
+  }
+
+  .gwire-segmented {
+    @apply flex rounded border border-(--border) bg-(--bg-elevated) p-0.5;
+  }
+}

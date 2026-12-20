@@ -1,0 +1,22 @@
+# Project exclude paths
+/.gradle/
+/build/
+/build-logic/.gradle/
+/build-logic/build/
+/build-logic/build/classes/kotlin/main/
+/gwire-cli/build/
+/gwire-cli/build/classes/kotlin/main/
+/gwire-core/build/
+/gwire-core/build/classes/kotlin/main/
+/gwire-core/build/classes/kotlin/test/
+/gwire-mcp/build/
+/gwire-server/build/
+/gwire-ui/node_modules/
+/gwire-ui/dist/
+
+# IDE local state
+.idea/
+/gwire-ui/.idea/
+.kotlin/
+*/.kotlin/
+local.properties
