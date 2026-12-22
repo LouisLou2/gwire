@@ -6,6 +6,15 @@
 2. **CLI & CI (`:gwire-cli`)**: Fast cached diagnostics (`why`, `path`, `diff --ci`, `explain`, `modules`, `hotspots`, `blast-radius`, `health`, `snapshots`, `run`, `traces`, `cache-doctor`, `view`).
 3. **Offline Web UI (`:gwire-server` + `gwire-ui`)**: Loopback-only (`127.0.0.1`) offline React + Cytoscape + `elkjs` Web Worker workspace (`Architecture`, `Diagnostics`, `Live Run`).
 
+![gwire Modules Graph on Now in Android](.github/assets/modules-graph.png)
+
+*Module dependency graph on `nowinandroid` (`:app:assembleDemoDebug`) with inline `app/build.gradle.kts:79` source attribution and `OBSERVED` / `INFERRED` task bridge breakdown.*
+
+| Live Run Concurrency Timeline | Task-Level Dependency Graph |
+| :---: | :---: |
+| ![gwire Live Run Timeline](.github/assets/live-run-timeline.png) | ![gwire Task Graph](.github/assets/task-graph.png) |
+| *CC-safe runtime timeline (zero `--init-script`, zero `--info`) highlighting the wall-clock critical path and task execution reasons.* | *Drill-down into `:app` tasks showing `Fan-In` / `Fan-Out`, `ARTIFACT_BRIDGE` / `TRANSFORM_BRIDGE` edges, and live execution spans.* |
+
 ---
 
 ## Architecture (4-Module Diamond)
