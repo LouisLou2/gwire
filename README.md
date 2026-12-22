@@ -140,6 +140,34 @@ Available read-only tools (`12`): `gwire_list_snapshots`, `gwire_list_traces`, `
 
 Copy [.github/examples/gwire-pr-diff.yml](.github/examples/gwire-pr-diff.yml) into `.github/workflows/gwire-diff.yml`. It caches `main`'s snapshot artifact, diffs PR HEAD via `gwire diff baseline/current-snapshot.json --ci --fail-on-regression`, upserts a single PR comment with **`Health Delta`**, and fails with exit code `2` only on hard regressions (new module cycles or new `PROJECT_AUTHORED` cross-module `EXPLICIT_DEPENDS`).
 
+<details>
+<summary>Sample <code>gwire diff --ci</code> PR comment output (<code>nowinandroid</code>: <code>demoDebug</code> vs <code>prodRelease</code>)</summary>
+
+> Comparing `baseline (:app:assembleDemoDebug)` -> `current (:app:assembleProdRelease)`
+
+| Metric | Added | Removed | Modified / Pairs |
+| :--- | :---: | :---: | :---: |
+| Modules | +1 | -1 | ~26 |
+| Tasks | +974 | -618 | — |
+| Task Edges | +5675 | -2425 | — |
+| Module Couplings | +0 | -0 | — |
+
+#### Blast Radius Delta (showing 10 of 27)
+| Module | Impacted Modules | Impacted Tasks |
+| :--- | :---: | :---: |
+| `:lint` | 0 -> 10 (+10) | 0 -> 167 (+167) |
+| `:core:analytics` | 13 -> 13 (0) | 120 -> 266 (+146) |
+| `:core:database` | 11 -> 11 (0) | 106 -> 230 (+124) |
+| `:core:datastore` | 11 -> 11 (0) | 106 -> 230 (+124) |
+| `:core:navigation` | 11 -> 11 (0) | 101 -> 225 (+124) |
+| `:core:network` | 11 -> 11 (0) | 106 -> 230 (+124) |
+| `:core:notifications` | 11 -> 11 (0) | 106 -> 230 (+124) |
+| `:core:data` | 10 -> 10 (0) | 98 -> 211 (+113) |
+| `:core:designsystem` | 9 -> 9 (0) | 91 -> 193 (+102) |
+| `:core:ui` | 8 -> 8 (0) | 85 -> 176 (+91) |
+
+</details>
+
 ---
 
 ## Verified Real-World Baselines
